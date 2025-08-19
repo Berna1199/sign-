@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rosas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --text:#eaeaea;
+      --muted:#bdbdbd;
+      --accent-1:#ff3b3b;
+      --accent-2:#b10a0a;
+      --accent-3:#ff7a59;
+      --panel:rgba(18,18,22,.55);
+      --border:rgba(255,255,255,.12);
+      --shadow:0 12px 40px rgba(0,0,0,.55);
+      --glow:0 0 32px rgba(255,60,60,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;
+      color:var(--text);
+      background: var(--bg);
+      overflow-x:hidden;
+    }
+
+    /* Aurora / gradiente animado de fundo */
+    .bg-aurora,
+    .bg-aurora::before,
+    .bg-aurora::after{
+      position:fixed; inset:-20vmax;
+      content:"";
+      pointer-events:none;
+      z-index:-2;
+      filter: blur(60px) saturate(120%);
+      animation: drift 28s linear infinite;
+      background:
+        radial-gradient(40vmax 20vmax at 20% 10%, rgba(255,68,68,.12), transparent 60%),
+        radial-gradient(40vmax 20vmax at 80% 0%, rgba(255,122,89,.10), transparent 60%),
+        radial-gradient(45vmax 22vmax at 50% 100%, rgba(255,0,80,.10), transparent 60%),
+        radial-gradient(35vmax 18vmax at 50% 50%, rgba(255,0,0,.08), transparent 60%);
+    }
+    .bg-aurora::before{animation-duration: 36s; mix-blend-mode: screen; opacity:.8;}
+    .bg-aurora::after{animation-duration: 44s; mix-blend-mode: overlay; opacity:.6;}
+
+    @keyframes drift{
+      0%{ transform: translate3d(0,0,0) rotate(0deg) }
+      50%{ transform: translate3d(2%, -1%, 0) rotate(180deg) }
+      100%{ transform: translate3d(0,0,0) rotate(360deg) }
+    }
+
+    /* Partículas sutis (faíscas) */
+    .sparks{
+      position: fixed; inset: 0; pointer-events:none; z-index:-1;
+    }
+    .sparks span{
+      position:absolute; width:6px; height:6px; border-radius:50%;
+      background: radial-gradient(circle, rgba(255,120,120,.9), rgba(255,120,120,0) 70%);
+      filter: blur(0.5px);
+      animation: floatUp linear infinite;
+      opacity:.25;
+    }
+    /* 12 partículas em posições/tempos diferentes */
+    .sparks span:nth-child(1){ left:6%;  bottom:-10vh; animation-duration:16s; animation-delay:0s;}
+    .sparks span:nth-child(2){ left:18%; bottom:-10vh; animation-duration:22s; animation-delay:2s;}
+    .sparks span:nth-child(3){ left:28%; bottom:-10vh; animation-duration:18s; animation-delay:6s;}
+    .sparks span:nth-child(4){ left:40%; bottom:-10vh; animation-duration:24s; animation-delay:1s;}
+    .sparks span:nth-child(5){ left:52%; bottom:-10vh; animation-duration:20s; animation-delay:4s;}
+    .sparks span:nth-child(6){ left:62%; bottom:-10vh; animation-duration:26s; animation-delay:3s;}
+    .sparks span:nth-child(7){ left:72%; bottom:-10vh; animation-duration:19s; animation-delay:7s;}
+    .sparks span:nth-child(8){ left:82%; bottom:-10vh; animation-duration:23s; animation-delay:5s;}
+    .sparks span:nth-child(9){ left:12%; bottom:-10vh; animation-duration:27s; animation-delay:8s;}
+    .sparks span:nth-child(10){left:34%; bottom:-10vh; animation-duration:21s; animation-delay:10s;}
+    .sparks span:nth-child(11){left:66%; bottom:-10vh; animation-duration:17s; animation-delay:11s;}
+    .sparks span:nth-child(12){left:88%; bottom:-10vh; animation-duration:25s; animation-delay:12s;}
+
+    @keyframes floatUp{
+      from{ transform: translateY(0) scale(.9); opacity:.15;}
+      70% { opacity:.35;}
+      to  { transform: translateY(-110vh) scale(1.05); opacity:0;}
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex; align-items:center; justify-content:center;
+      padding: clamp(20px, 4vw, 60px);
+    }
+
+    .card{
+      width:100%; max-width: 960px;
+      background: linear-gradient(180deg, rgba(20,20,22,.75), rgba(15,15,18,.85));
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow), var(--glow);
+      padding: clamp(20px, 5vw, 56px);
+      position:relative; overflow:hidden;
+      backdrop-filter: blur(12px) saturate(115%);
+      -webkit-backdrop-filter: blur(12px) saturate(115%);
+    }
+
+    /* Borda com brilho suave */
+    .card::before{
+      content:""; position:absolute; inset:-1px; border-radius:inherit;
+      background:
+        linear-gradient(180deg, rgba(255,60,60,.25), rgba(255,255,255,.03), rgba(255,60,60,.15));
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      padding:1px; pointer-events:none; opacity:.65;
+    }
+
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:999px;
+      font-size:12px; font-weight:700; letter-spacing:.35px; text-transform:uppercase;
+      color:#fff;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+      box-shadow: 0 10px 28px rgba(255,80,80,.35);
+    }
+
+    h1{
+      margin:18px 0 10px;
+      font-size: clamp(24px, 5vw, 46px);
+      font-weight:800; line-height:1.12;
+    }
+
+    .highlight{
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .lead{
+      font-size: clamp(14px, 2.2vw, 20px);
+      color:#fff; opacity:.95; margin: 8px 0 16px;
+    }
+
+    .copy{ color:var(--muted); font-size:clamp(13px, 2vw, 18px); }
+    .copy p{ margin: 0 0 10px }
+
+    /* CTA grande, central e com efeito shine */
+    .cta{
+      margin-top: 30px;
+      display: inline-flex; align-items: center; justify-content:center; gap:10px;
+      padding: 20px 36px; border-radius: 14px;
+      text-decoration: none; color:#fff; font-weight:900;
+      font-size: clamp(16px, 2.4vw, 20px); letter-spacing:.4px;
+      background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 14px 36px rgba(255,60,60,.40), inset 0 1px 0 rgba(255,255,255,.25);
+      position: relative; overflow: hidden;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    }
+    .cta:hover{ transform: translateY(-1px); box-shadow:0 18px 42px rgba(255,60,60,.50); filter:saturate(1.08) }
+    .cta:active{ transform: translateY(0) scale(.99) }
+
+    /* brilho passando por cima do botão */
+    .cta::before{
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(120deg, rgba(255,255,255,.0) 0%, rgba(255,255,255,.25) 40%, rgba(255,255,255,.0) 80%);
+      transform: translateX(-120%);
+      animation: shine 2.6s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes shine{
+      0%{ transform: translateX(-120%) }
+      35%{ transform: translateX(120%) }
+      100%{ transform: translateX(120%) }
+    }
+
+    .cta svg{ width:1.2em; height:1.2em; flex:0 0 auto }
+
+    /* Layout interno */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px){
+      .grid{ gap: 18px }
+      .cta{ padding: 22px 42px } /* maior em telas grandes */
+    }
+  </style>
+</head>
+<body>
+  <!-- fundos e partículas -->
+  <div class="bg-aurora"></div>
+  <div class="sparks" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="titulo">
+      <div class="grid">
+        <span class="badge" aria-label="Acesso restrito">Acesso restrito</span>
+
+        <h1 id="titulo">
+          Você foi selecionado para participar da minha<br/>
+          <span class="highlight">Comunidade Exclusiva de Moçambique!</span>
+        </h1>
+
+        <p class="lead">
+          Vou te mostrar, dentro da Comunidade, o passo a passo de como aplicar uma nova metodologia.
+        </p>
+
+        <div class="copy">
+          <p>Você terá acesso a conteúdos e estratégias privadas que não estão disponíveis em nenhum outro lugar.</p>
+          <p>Tudo foi desenvolvido com base em ferramentas avançadas que podem te ajudar a tomar melhores decisões. Faça parte de um grupo restrito e aprenda a utilizar esse conhecimento da maneira correta.</p>
+        </div>
+
+        <!-- BOTÃO GRANDE, CENTRAL E COM BRILHO -->
+        <a class="cta" href="https://chat.whatsapp.com/KWJmOsyH0eOLnpOI6PUYYh?mode=ac_t" target="_blank" rel="noopener noreferrer" aria-label="Acessar grupo agora">
+          <!-- ícone estilo “avião/foguete” -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.94 2.34a1 1 0 0 0-1.02-.17L2.5 9.1a1 1 0 0 0 .09 1.88l5.83 2.02 2.02 5.83a1 1 0 0 0 1.88.08l6.94-18.4a1 1 0 0 0-.32-1.17ZM9.7 12.9l7.87-7.87-6.22 10.83-.63-1.86-1.02-1.1Z"/>
+          </svg>
+          ACESSAR GRUPO AGORA
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <noscript>Ative o JavaScript para melhor experiência nesta página.</noscript>
+</body>
+</html>
